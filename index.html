@@ -1,168 +1,325 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI</title>
 
-    <style>
-        body {
-            background: #101827;
-            color: white;
-            font-family: Tahoma, sans-serif;
-            text-align: center;
-            padding: 30px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .chat {
-            max-width: 500px;
-            margin: auto;
-            background: #1e293b;
-            padding: 20px;
-            border-radius: 15px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #30206a 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #063c60 0%, transparent 35%),
+        #080b18;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
-        #messages {
-            min-height: 200px;
-            max-height: 350px;
-            overflow-y: auto;
-            text-align: right;
-            overflow-wrap: anywhere;
-        }
+.chat {
+    width: 100%;
+    max-width: 650px;
+    height: 85vh;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 40px rgba(75,100,255,0.15);
+}
 
-        input {
-            width: 65%;
-            padding: 12px;
-            border-radius: 8px;
-        }
+.header {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
 
-        button {
-            padding: 12px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+.logo {
+    font-size: 38px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 12px #8b5cf6);
+}
 
-        .user {
-            color: #60a5fa;
-        }
+.header h1 {
+    margin: 5px;
+    font-size: 28px;
+    background: linear-gradient(90deg,#60a5fa,#c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
 
-        .ai {
-            color: #4ade80;
-        }
-    </style>
+.header p {
+    color: #a5b4fc;
+    font-size: 13px;
+}
+
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 13px 16px;
+    border-radius: 16px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    animation: appear 0.3s ease;
+}
+
+.user {
+    align-self: flex-start;
+    background: linear-gradient(135deg,#2563eb,#6366f1);
+    border-bottom-left-radius: 4px;
+}
+
+.ai {
+    align-self: flex-end;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-bottom-right-radius: 4px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    outline: none;
+    color: white;
+    background: rgba(255,255,255,0.08);
+    font-family: Tahoma;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 12px rgba(129,140,248,0.3);
+}
+
+input::placeholder {
+    color: #a5b4c8;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg,#6366f1,#a855f7);
+    transition: 0.2s;
+    font-family: Tahoma;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #8b5cf6;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    padding-top: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:500px) {
+    .chat {
+        height: 92vh;
+        padding: 14px;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+
+    button {
+        padding: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="chat">
-        <h1>🤖 My AI</h1>
+<div class="chat">
+
+    <div class="header">
+        <div class="logo">🤖</div>
+        <h1>My AI</h1>
         <p>هوش مصنوعی شخصی من</p>
+    </div>
 
-        <div id="messages"></div>
+    <div id="messages">
+        <div class="message ai">
+            سلام! من My AI هستم. 😊
+            چطور می‌تونم کمکت کنم؟
+        </div>
+    </div>
 
-        <input id="userInput" placeholder="پیامت را بنویس...">
+    <div class="input-area">
+        <input
+            id="userInput"
+            type="text"
+            placeholder="پیامت رو بنویس..."
+            autocomplete="off"
+        >
         <button onclick="sendMessage()">ارسال</button>
     </div>
 
-    <script>
+    <div class="footer">
+        Powered by My AI ✨
+    </div>
 
-        // حافظه اسم کاربر
-        let userName = localStorage.getItem("myAI_name") || "";
+</div>
 
-        function getAIResponse(message) {
-            const text = message.trim().toLowerCase();
+<script>
 
-            // اول: پرسیدن اسم کاربر
-            if (
-                text.includes("اسم من چیه") ||
-                text.includes("اسمم چیه") ||
-                text.includes("من کی هستم") ||
-                text.includes("اسم من چیست")
-            ) {
-                if (userName !== "") {
-                    return "اسم تو " + userName + " هست! 😊";
-                }
+// حافظه اسم کاربر
+let userName = localStorage.getItem("myAI_name") || "";
 
-                return "هنوز اسمت رو بهم نگفتی!";
-            }
+function getAIResponse(message) {
 
-            // دوم: یادگیری اسم کاربر
-            if (
-                text.startsWith("اسم من ") ||
-                text.startsWith("نام من ")
-            ) {
-                let name = message.trim()
-                    .replace(/^اسم من /, "")
-                    .replace(/^نام من /, "")
-                    .trim();
-
-                if (name && name.length <= 30) {
-                    userName = name;
-                    localStorage.setItem("myAI_name", userName);
-
-                    return "اسمت رو یاد گرفتم: " + userName + " 😊";
-                }
-            }
-
-            // سوم: سلام
-            if (text.includes("سلام")) {
-                return "سلام " + (userName || "دوست من") + "! خوش اومدی 🤖";
-            }
-
-            if (text.includes("خوبی")) {
-                return "ممنون! من آماده‌ام باهات صحبت کنم.";
-            }
-
-            if (text.includes("اسمت")) {
-                return "اسم من My AI هست!";
-            }
-
-            if (text.includes("سازنده")) {
-                return "من توسط سازنده‌ام ساخته شدم!";
-            }
-
-            if (text.includes("خداحافظ")) {
-                return "خداحافظ " + (userName || "دوست من") + "!";
-            }
-
-            return "سؤال جالبیه! هنوز دارم یاد می‌گیرم.";
+    const text = message.trim().toLowerCase();
+// پرسیدن اسم کاربر
+    if (
+        text.includes("اسم من چیه") ||
+        text.includes("اسمم چیه") ||
+        text.includes("من کی هستم") ||
+        text.includes("اسم من چیست")
+    ) {
+        if (userName !== "") {
+            return "اسم تو " + userName + " هست! 😊";
         }
 
-        function sendMessage() {
-            const input = document.getElementById("userInput");
-            const message = input.value.trim();
+        return "هنوز اسمت رو بهم نگفتی!";
+    }
 
-            if (message === "") return;
+    // یادگیری اسم کاربر
+    if (
+        text.startsWith("اسم من ") ||
+        text.startsWith("نام من ")
+    ) {
 
-            const messages = document.getElementById("messages");
+        let name = message.trim()
+            .replace(/^اسم من /, "")
+            .replace(/^نام من /, "")
+            .trim();
 
-            const userText = document.createElement("p");
-            userText.className = "user";
-            userText.textContent = "شما: " + message;
-            messages.appendChild(userText);
+        if (name && name.length <= 30) {
+            userName = name;
 
-            const answer = getAIResponse(message);
+            localStorage.setItem("myAI_name", userName);
 
-            const aiText = document.createElement("p");
-            aiText.className = "ai";
-            aiText.textContent = "My AI: " + answer;
-            messages.appendChild(aiText);
-input.value = "";
-            messages.scrollTop = messages.scrollHeight;
-            input.focus();
+            return "اسمت رو یاد گرفتم: " + userName + " 😊";
         }
+    }
 
-        // ارسال پیام با Enter
-        document.getElementById("userInput").addEventListener("keydown", function(event) {
-            if (event.key === "Enter") {
-                sendMessage();
-            }
-        });
+    // سلام
+    if (text.includes("سلام")) {
+        return "سلام " + (userName || "دوست من") + "! خوش اومدی 🤖";
+    }
 
-    </script>
+    if (text.includes("خوبی")) {
+        return "ممنون! من آماده‌ام باهات صحبت کنم.";
+    }
+
+    if (text.includes("اسمت")) {
+        return "اسم من My AI هست!";
+    }
+
+    if (text.includes("سازنده")) {
+        return "من توسط سازنده‌ام ساخته شدم!";
+    }
+
+    if (text.includes("خداحافظ")) {
+        return "خداحافظ " + (userName || "دوست من") + "!";
+    }
+
+    return "سؤال جالبیه! هنوز دارم یاد می‌گیرم.";
+}
+
+
+// نمایش پیام‌ها
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    const messages = document.getElementById("messages");
+
+    const userText = document.createElement("div");
+    userText.className = "message user";
+    userText.textContent = "شما: " + message;
+
+    messages.appendChild(userText);
+
+    const answer = getAIResponse(message);
+
+    const aiText = document.createElement("div");
+    aiText.className = "message ai";
+    aiText.textContent = "My AI: " + answer;
+
+    messages.appendChild(aiText);
+
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+    input.focus();
+}
+
+
+// ارسال پیام با Enter
+document.getElementById("userInput")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
 
 </body>
 </html>
