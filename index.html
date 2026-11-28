@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AI</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .chat {
+            max-width: 500px;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        #messages {
+            min-height: 200px;
+            max-height: 350px;
+            overflow-y: auto;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        input {
+            width: 65%;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .user {
+            color: #60a5fa;
+        }
+
+        .ai {
+            color: #4ade80;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat">
+        <h1>🤖 My AI</h1>
+        <p>هوش مصنوعی شخصی من</p>
+
+        <div id="messages"></div>
+
+        <input id="userInput" placeholder="پیامت را بنویس...">
+        <button onclick="sendMessage()">ارسال</button>
+    </div>
+
+    <script>
+
+        // حافظه اسم کاربر
+        let userName = localStorage.getItem("myAI_name") || "";
+
+        function getAIResponse(message) {
+            const text = message.trim().toLowerCase();
+
+            // اول: پرسیدن اسم کاربر
+            if (
+                text.includes("اسم من چیه") ||
+                text.includes("اسمم چیه") ||
+                text.includes("من کی هستم") ||
+                text.includes("اسم من چیست")
+            ) {
+                if (userName !== "") {
+                    return "اسم تو " + userName + " هست! 😊";
+                }
+
+                return "هنوز اسمت رو بهم نگفتی!";
+            }
+
+            // دوم: یادگیری اسم کاربر
+            if (
+                text.startsWith("اسم من ") ||
+                text.startsWith("نام من ")
+            ) {
+                let name = message.trim()
+                    .replace(/^اسم من /, "")
+                    .replace(/^نام من /, "")
+                    .trim();
+
+                if (name && name.length <= 30) {
+                    userName = name;
+                    localStorage.setItem("myAI_name", userName);
+
+                    return "اسمت رو یاد گرفتم: " + userName + " 😊";
+                }
+            }
+
+            // سوم: سلام
+            if (text.includes("سلام")) {
+                return "سلام " + (userName || "دوست من") + "! خوش اومدی 🤖";
+            }
+
+            if (text.includes("خوبی")) {
+                return "ممنون! من آماده‌ام باهات صحبت کنم.";
+            }
+
+            if (text.includes("اسمت")) {
+                return "اسم من My AI هست!";
+            }
+
+            if (text.includes("سازنده")) {
+                return "من توسط سازنده‌ام ساخته شدم!";
+            }
+
+            if (text.includes("خداحافظ")) {
+                return "خداحافظ " + (userName || "دوست من") + "!";
+            }
+
+            return "سؤال جالبیه! هنوز دارم یاد می‌گیرم.";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("userInput");
+            const message = input.value.trim();
+
+            if (message === "") return;
+
+            const messages = document.getElementById("messages");
+
+            const userText = document.createElement("p");
+            userText.className = "user";
+            userText.textContent = "شما: " + message;
+            messages.appendChild(userText);
+
+            const answer = getAIResponse(message);
+
+            const aiText = document.createElement("p");
+            aiText.className = "ai";
+            aiText.textContent = "My AI: " + answer;
+            messages.appendChild(aiText);
+input.value = "";
+            messages.scrollTop = messages.scrollHeight;
+            input.focus();
+        }
+
+        // ارسال پیام با Enter
+        document.getElementById("userInput").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
